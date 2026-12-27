@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourism English Studio — Speak, Connect, and Explore.</title>
+  <meta name="description" content="A digital learning studio for university English for Tourism students focusing on Customer Relations, Complaint Management, and Professional Speaking Skills." />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              DEFAULT: '#3D7B99',
+              light: '#5A96B0',
+              soft: '#E3EFF3',
+              dark: '#2B5B73'
+            },
+            forest: {
+              DEFAULT: '#2E5A44',
+              sage: '#6C8C74',
+              soft: '#E6EFE9',
+              dark: '#1E3D2E'
+            },
+            mustard: {
+              DEFAULT: '#D49A2A',
+              light: '#E8BC59',
+              soft: '#FBF2DD',
+              dark: '#A87619'
+            },
+            terracotta: {
+              DEFAULT: '#B85D3B',
+              dark: '#8C462C',
+              soft: '#F6E6DF'
+            },
+            cream: '#FAF6F0',
+            ink: {
+              DEFAULT: '#252A2E',
+              muted: '#4A443F'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 12px 32px -12px rgba(46, 90, 68, 0.14), 0 4px 12px -4px rgba(37, 42, 46, 0.06)',
+            card: '0 8px 24px -8px rgba(37, 42, 46, 0.09)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and subtle editorial polish */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF6F0;
+      color: #252A2E;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain pattern for editorial warmth */
+    .bg-editorial-dots {
+      background-image: radial-gradient(rgba(108, 140, 116, 0.18) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Active audio speaker button animation */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(184, 93, 59, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(184, 93, 59, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(184, 93, 59, 0); }
+    }
+
+    .is-speaking {
+      background-color: #B85D3B !important;
+      color: #FFFFFF !important;
+      border-color: #8C462C !important;
+      animation: pulseRing 1.3s infinite;
+    }
+
+    /* Recording indicator blink */
+    @keyframes recBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .rec-dot {
+      animation: recBlink 1s infinite ease-in-out;
+    }
+
+    /* Custom smooth tab transition */
+    .lesson-panel {
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Accessible focus outlines */
+    button:focus-visible,
+    a:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #D49A2A;
+      outline-offset: 2px;
+    }
+
+    /* Subtle hover lift for cards */
+    .hover-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px -12px rgba(37, 42, 46, 0.16);
+    }
+
+    /* Editorial underline accent */
+    .underline-mustard {
+      background-image: linear-gradient(transparent 68%, rgba(232, 188, 89, 0.65) 68%, rgba(232, 188, 89, 0.65) 95%, transparent 95%);
+      padding: 0 2px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-mustard-soft selection:text-forest">
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-forest/15 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group" aria-label="Tourism English Studio Home">
+          <div class="w-10 h-10 rounded-xl bg-forest text-cream flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors">
+            <!-- Globe + Airplane inline SVG icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+              <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl font-bold tracking-tight text-forest leading-none">
+              Tourism English Studio
+            </span>
+            <span class="block text-[11px] font-medium tracking-wider uppercase text-terracotta mt-0.5">
+              Speak, Connect, and Explore.
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary navigation">
+          <a href="#home" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink-muted hover:text-forest hover:bg-forest-soft transition-colors">Home</a>
+          <a href="#lessons" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink-muted hover:text-ocean hover:bg-ocean-soft transition-colors">Lessons</a>
+          <a href="#practice" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink-muted hover:text-terracotta hover:bg-terracotta-soft transition-colors">Speaking Practice</a>
+          <a href="#strategies" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink-muted hover:text-mustard-dark hover:bg-mustard-soft transition-colors">Strategies</a>
+          <a href="#lessons" class="ml-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-all shadow-sm">
+            <span>Start Learning</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-forest hover:bg-forest-soft transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-forest/10 bg-cream px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-forest-soft">Home</a>
+      <a href="#lessons" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-ocean hover:bg-ocean-soft">Lessons (4 Topics)</a>
+      <a href="#practice" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-terracotta hover:bg-terracotta-soft">Speaking Practice</a>
+      <a href="#strategies" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-mustard-dark hover:bg-mustard-soft">Speaking Strategies</a>
+    </div>
+  </header>
+
+  <!-- Subtle Notification Banner for SpeechSynthesis Fallback (hidden by default) -->
+  <div id="ttsWarningBanner" class="hidden bg-mustard-soft border-b border-mustard/40 text-ink px-4 py-3 text-sm text-center" role="alert">
+    <strong>Audio Notice:</strong> Your browser does not appear to support the Web Speech API (Text-to-Speech). You can still read all expressions and practise speaking aloud, or try opening this page in Chrome, Edge, or Safari.
+  </div>
+
+  <main>
+    <!-- ==================== A. HOMEPAGE / HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden bg-forest text-white">
+      <!-- Background Tourism Photography with Editorial Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1800&q=80"
+          onerror="this.style.display='none'"
+          alt="Scenic view of Bali cultural temple and tropical landscape"
+          class="w-full h-full object-cover object-center opacity-35"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-forest-dark/90 via-forest/75 to-ocean-dark/80"></div>
+      </div>
+
+      <!-- Decorative Floating Travel SVG Accents -->
+      <svg class="hidden lg:block absolute top-14 right-14 w-28 h-28 text-mustard-light/25 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" stroke-dasharray="4 4"/>
+        <path d="M50 8v84M8 50h84"/>
+        <polygon points="50,22 56,44 78,50 56,56 50,78 44,56 22,50 44,44" fill="currentColor" fill-opacity="0.18"/>
+      </svg>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-24 lg:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-mustard-light text-xs sm:text-sm font-semibold tracking-wide uppercase">
+              <!-- Airplane icon -->
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.5 1.3 6.2 3.8-2.5 2.5-2.6-.5-1.1 1.1 3.2 2 2 3.2 1.1-1.1-.5-2.6 2.5-2.5 3.8 6.2 1.3-.5c.5-.2.8-.6.7-1.1Z"/>
+              </svg>
+              <span>University English for Tourism Course</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] tracking-tight text-cream">
+              Your Journey to Confident <span class="text-mustard-light italic">Tourism Communication</span> Starts Here.
+            </h1>
+
+            <p class="text-base sm:text-lg text-cream/90 leading-relaxed max-w-2xl">
+              Welcome to <strong class="text-white">Tourism English Studio</strong> — an interactive digital learning platform designed to help university students practise authentic, polite, and effective English speaking skills for hotels, travel agencies, guided tours, and customer relations.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#lessons" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-mustard text-ink font-bold text-base hover:bg-mustard-light transition-all shadow-lg hover:-translate-y-0.5">
+                <span>Start Learning</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#practice" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-base border border-white/30 backdrop-blur-sm transition-all">
+                <!-- Microphone icon -->
+                <svg class="w-5 h-5 text-mustard-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+                <span>Go to Speaking Practice</span>
+              </a>
+            </div>
+
+            <!-- Small Travel Feature Tags -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-sm text-cream/85">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-mustard-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                Instant Audio Pronunciation
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-mustard-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Realistic Role-Plays
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-mustard-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                Local Voice Recording
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Editorial Magazine Card: Learning Objective & Syllabus -->
+          <div class="lg:col-span-5">
+            <div class="bg-cream text-ink rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/60 relative">
+              <!-- Small passport stamp accent -->
+              <div class="absolute -top-4 right-6 bg-terracotta text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md rotate-2">
+                Course Guide
+              </div>
+
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-ocean-soft text-ocean flex items-center justify-center shrink-0">
+                  <!-- Location / Passport icon -->
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-ocean">Learning Objective 3</p>
+                  <h2 class="font-serif text-xl font-bold text-forest leading-snug">Job-Related Speaking Skills</h2>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
+                To develop speaking skills needed for job-related situations in the global hospitality and tourism industry — building fluency, politeness, clarity, and confidence.
+              </p>
+
+              <div class="space-y-3 border-t border-forest/10 pt-5">
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-ocean-soft/70">
+                  <span class="px-2.5 py-1 rounded-lg bg-ocean text-white text-xs font-bold shrink-0">Unit IV</span>
+                  <p class="text-sm font-medium text-ink leading-snug">Customer Relations and Complaint Management</p>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-forest-soft">
+                  <span class="px-2.5 py-1 rounded-lg bg-forest text-white text-xs font-bold shrink-0">Unit V</span>
+                  <p class="text-sm font-medium text-ink leading-snug">Speaking Skills for Tourism Professionals</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wavy SVG Divider into Cream Canvas -->
+      <div class="relative z-10 -mb-1 leading-none">
+        <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-14 md:h-16" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,32 C240,78 480,0 720,36 C960,72 1200,12 1440,40 L1440,72 L0,72 Z" fill="#FAF6F0"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Quick Editorial Overview Strip -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white shadow-card border border-forest/10">
+          <div class="w-12 h-12 rounded-2xl bg-ocean-soft text-ocean flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-ink">Listen &amp; Model</h3>
+            <p class="text-sm text-ink-muted mt-1 leading-relaxed">Click any speaker button to hear natural English pronunciation for every phrase and dialogue line.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white shadow-card border border-terracotta/15">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-ink">Speak in Context</h3>
+            <p class="text-sm text-ink-muted mt-1 leading-relaxed">Respond aloud to timed scenarios, practise pair role-plays, and record your own speaking locally.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white shadow-card border border-mustard/25">
+          <div class="w-12 h-12 rounded-2xl bg-mustard-soft text-mustard-dark flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-ink">Real Industry Scenarios</h3>
+            <p class="text-sm text-ink-muted mt-1 leading-relaxed">Focused on front-desk greetings, Bali sightseeing guides, tour reservations, and complaint resolution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== B. LEARNING MATERIALS (4 LESSONS) ==================== -->
+    <section id="lessons" class="py-14 lg:py-20 bg-editorial-dots">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-3xl mx-auto text-center mb-10 lg:mb-12">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ocean-soft text-ocean text-xs font-bold uppercase tracking-widest mb-3">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Learning Materials
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest tracking-tight">
+            Four Essential <span class="underline-mustard">Tourism Situations</span>
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-3 leading-relaxed">
+            Explore each topic below. Every useful expression and dialogue line includes an audio button — click it to listen and repeat aloud.
+          </p>
+        </div>
+
+        <!-- Interactive Lesson Tabs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist" aria-label="Tourism English Lessons">
+          <button type="button" data-lesson-tab="0" role="tab" aria-selected="true" class="lesson-tab active text-left p-4 rounded-2xl border-2 border-forest bg-forest text-cream shadow-md transition-all">
+            <span class="block text-xs font-bold uppercase tracking-wider text-mustard-light">Lesson 1</span>
+            <span class="block font-serif text-lg font-bold mt-0.5 leading-snug">Welcoming &amp; Greeting Tourists</span>
+          </button>
+          <button type="button" data-lesson-tab="1" role="tab" aria-selected="false" class="lesson-tab text-left p-4 rounded-2xl border-2 border-ocean/20 bg-white text-ink hover:border-ocean hover:bg-ocean-soft/60 transition-all">
+            <span class="block text-xs font-bold uppercase tracking-wider text-ocean">Lesson 2</span>
+            <span class="block font-serif text-lg font-bold mt-0.5 leading-snug">Providing Tourist Information</span>
+          </button>
+          <button type="button" data-lesson-tab="2" role="tab" aria-selected="false" class="lesson-tab text-left p-4 rounded-2xl border-2 border-mustard/30 bg-white text-ink hover:border-mustard hover:bg-mustard-soft/60 transition-all">
+            <span class="block text-xs font-bold uppercase tracking-wider text-mustard-dark">Lesson 3</span>
+            <span class="block font-serif text-lg font-bold mt-0.5 leading-snug">Reservations &amp; Arrangements</span>
+          </button>
+          <button type="button" data-lesson-tab="3" role="tab" aria-selected="false" class="lesson-tab text-left p-4 rounded-2xl border-2 border-terracotta/25 bg-white text-ink hover:border-terracotta hover:bg-terracotta-soft/60 transition-all">
+            <span class="block text-xs font-bold uppercase tracking-wider text-terracotta">Lesson 4</span>
+            <span class="block font-serif text-lg font-bold mt-0.5 leading-snug">Handling Customer Complaints</span>
+          </button>
+        </div>
+
+        <!-- Lesson Content Container (Populated cleanly by JS) -->
+        <div id="lessonContentContainer" class="bg-white rounded-3xl shadow-editorial border border-forest/10 overflow-hidden">
+          <!-- Active lesson renders here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagonal Editorial Divider -->
+    <div class="relative leading-none bg-editorial-dots">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-12" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 L1440,0 L1440,60 Z" fill="#E3EFF3"/>
+      </svg>
+    </div>
+
+    <!-- ==================== C. SPEAKING PRACTICE (CENTRAL SECTION) ==================== -->
+    <section id="practice" class="py-16 lg:py-24 bg-ocean-soft/75">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-terracotta text-white text-xs font-bold uppercase tracking-widest mb-3">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            Central Learning Hub
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest tracking-tight">
+            Interactive Speaking Practice
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-3 leading-relaxed">
+            Move from listening to active speaking. Complete these four practical studio activities to build natural pronunciation, quick thinking, and professional confidence.
+          </p>
+        </div>
+
+        <!-- Activity Grid -->
+        <div class="space-y-10">
+
+          <!-- ACTIVITY 1: LISTEN AND REPEAT -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-ocean/15">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-ocean/15">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-ocean text-white flex items-center justify-center font-serif text-xl font-bold shrink-0">01</div>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-ink">Listen and Repeat</h3>
+                  <p class="text-sm sm:text-base text-ink-muted mt-1">
+                    Click the speaker button, listen carefully to the intonation, and repeat the expression aloud. Replay as many times as you need.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Speed Toggle -->
+              <div class="inline-flex items-center p-1 rounded-full bg-ocean-soft border border-ocean/20 self-start md:self-center shrink-0" role="group" aria-label="Speech playback speed">
+                <button type="button" id="speedSlowBtn" class="speed-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-ocean hover:bg-white/60 transition-all">
+                  0.75× Slow
+                </button>
+                <button type="button" id="speedNormalBtn" class="speed-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-ocean text-white shadow-sm transition-all">
+                  1.0× Normal
+                </button>
+              </div>
+            </div>
+
+            <div id="listenRepeatGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- ACTIVITY 2: SITUATION-BASED SPEAKING -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-forest/15">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-forest/15">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-forest text-white flex items-center justify-center font-serif text-xl font-bold shrink-0">02</div>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-ink">Situation-Based Speaking</h3>
+                  <p class="text-sm sm:text-base text-ink-muted mt-1">
+                    Read the scenario below, jot down a few keywords, and speak your response aloud for <strong>30–60 seconds</strong>.
+                  </p>
+                </div>
+              </div>
+              <button type="button" id="newSituationBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-all shadow-sm shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Generate New Situation</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+              <!-- Scenario Prompt Card -->
+              <div class="lg:col-span-7 bg-forest-soft/70 rounded-2xl p-6 border border-forest/15 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="situationCategory" class="inline-block px-3 py-1 rounded-full bg-mustard-soft text-mustard-dark border border-mustard/30 text-xs font-bold uppercase tracking-wider">
+                      Hotel Check-In
+                    </span>
+                    <span class="text-xs font-semibold text-forest/70">Target: 30–60 seconds</span>
+                  </div>
+                  <p id="situationPrompt" class="font-serif text-xl sm:text-2xl text-ink font-medium leading-relaxed">
+                    Loading scenario...
+                  </p>
+                  <p id="situationTip" class="mt-4 text-sm text-ink-muted bg-white/80 rounded-xl p-3 border border-forest/10"></p>
+                </div>
+
+                <!-- 30-60s Speaking Timer -->
+                <div class="mt-6 pt-5 border-t border-forest/15 flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white text-forest flex items-center justify-center shadow-sm">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-semibold text-ink-muted uppercase tracking-wider">Speaking Timer</span>
+                      <span id="situationTimerDisplay" class="font-mono text-2xl font-bold text-forest">01:00</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="timerStartBtn" class="px-4 py-2 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors">
+                      Start 60s Timer
+                    </button>
+                    <button type="button" id="timerResetBtn" class="px-4 py-2 rounded-full bg-white text-ink text-sm font-semibold border border-forest/20 hover:bg-cream transition-colors">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Keyword Prep Notes -->
+              <div class="lg:col-span-5 flex flex-col">
+                <label for="keywordNotes" class="text-sm font-bold text-forest mb-2 flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  Keyword Preparation Notes
+                </label>
+                <textarea id="keywordNotes" rows="6" placeholder="Write 3–5 keywords or polite opening phrases before you start speaking..." class="w-full flex-1 rounded-2xl border border-forest/20 bg-cream/60 p-4 text-sm text-ink placeholder:text-ink-muted/60 focus:bg-white transition-colors resize-none"></textarea>
+                <p class="text-xs text-ink-muted mt-2">
+                  Tip: Avoid writing full scripts. Use brief keywords so your speaking sounds natural.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVITY 3: ROLE-PLAY PRACTICE -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-mustard/30">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-mustard/25">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-mustard text-ink flex items-center justify-center font-serif text-xl font-bold shrink-0">03</div>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-ink">Role-Play Practice (In Pairs)</h3>
+                  <p class="text-sm sm:text-base text-ink-muted mt-1">
+                    Practise a realistic conversation with a partner. Aim for <strong>at least 8 exchanges</strong> (4 turns per speaker).
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="switchRolesBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-mustard-soft text-mustard-dark border border-mustard/40 text-sm font-semibold hover:bg-mustard hover:text-ink transition-all">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                  <span>Switch Roles</span>
+                </button>
+                <button type="button" id="changeScenarioBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-all shadow-sm">
+                  <span>Change Scenario</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Role-Play Scenario Details -->
+            <div class="mt-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <h4 id="roleplayTitle" class="font-serif text-xl sm:text-2xl font-bold text-forest">Scenario Title</h4>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-soft text-ocean text-xs font-bold uppercase tracking-wider">
+                  Minimum 8 Exchanges
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Role A Card -->
+                <div id="roleACard" class="rounded-2xl p-6 bg-ocean-soft/75 border-2 border-ocean/25 transition-all">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-ocean text-white">Student A</span>
+                    <span id="roleALabel" class="font-serif text-lg font-bold text-ocean-dark">Tourism Professional</span>
+                  </div>
+                  <p id="roleAText" class="text-sm sm:text-base text-ink leading-relaxed"></p>
+                </div>
+
+                <!-- Role B Card -->
+                <div id="roleBCard" class="rounded-2xl p-6 bg-terracotta-soft/75 border-2 border-terracotta/25 transition-all">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-terracotta text-white">Student B</span>
+                    <span id="roleBLabel" class="font-serif text-lg font-bold text-terracotta-dark">Tourist / Customer</span>
+                  </div>
+                  <p id="roleBText" class="text-sm sm:text-base text-ink leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVITY 4: RECORD AND REVIEW -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-terracotta/20">
+            <div class="flex items-start gap-4 pb-6 border-b border-terracotta/15">
+              <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center font-serif text-xl font-bold shrink-0">04</div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-ink">Record and Review</h3>
+                <p class="text-sm sm:text-base text-ink-muted mt-1">
+                  Record your speaking response directly in your browser. Recordings stay <strong>100% private on your device</strong> and are never uploaded to any server.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+              <!-- Recorder Controls -->
+              <div class="lg:col-span-6 space-y-5">
+                <div class="rounded-2xl bg-cream p-6 border border-terracotta/20 text-center">
+                  <!-- Status Badge -->
+                  <div id="recordingStatus" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-forest/15 text-xs font-bold uppercase tracking-wider text-ink-muted mb-4">
+                    <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-forest/30"></span>
+                    <span id="statusText">Ready to Record</span>
+                  </div>
+
+                  <div id="recordingTimer" class="font-mono text-4xl font-bold text-forest tracking-wider mb-5">00:00</div>
+
+                  <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" id="startRecordBtn" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-terracotta text-white font-semibold text-sm sm:text-base hover:bg-terracotta-dark transition-all shadow-md">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                      <span>Start Recording</span>
+                    </button>
+
+                    <button type="button" id="stopRecordBtn" disabled class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-ink text-white font-semibold text-sm sm:text-base hover:bg-ink/85 transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
+                      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                      <span>Stop Recording</span>
+                    </button>
+                  </div>
+
+                  <!-- Error / Permission Message Box -->
+                  <div id="recorderError" class="hidden mt-4 p-3.5 rounded-xl bg-terracotta-soft border border-terracotta/40 text-terracotta-dark text-sm text-left" role="alert"></div>
+                </div>
+
+                <!-- Playback & Download Box -->
+                <div id="playbackContainer" class="hidden rounded-2xl bg-ocean-soft/70 border border-ocean/20 p-5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-ocean-dark">Your Recorded Response</span>
+                    <span class="text-xs font-medium text-ocean">Local Preview</span>
+                  </div>
+                  <audio id="audioPlayback" controls class="w-full"></audio>
+                  <div class="flex justify-end">
+                    <a id="downloadAudioBtn" download="tourism-english-speaking.webm" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ocean text-white text-sm font-semibold hover:bg-ocean-dark transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      <span>Download Recording</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Self-Reflection Checklist -->
+              <div class="lg:col-span-6 bg-forest-soft/60 rounded-2xl p-6 border border-forest/15">
+                <h4 class="font-serif text-xl font-bold text-forest mb-1">Self-Reflection Checklist</h4>
+                <p class="text-sm text-ink-muted mb-5">Listen to your recording and check each skill you achieved:</p>
+
+                <div class="space-y-3" id="reflectionChecklist">
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-forest/10 cursor-pointer hover:border-forest/40 transition-colors">
+                    <input type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-forest shrink-0" />
+                    <span class="text-sm text-ink font-medium">1. I spoke clearly and at an appropriate pace.</span>
+                  </label>
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-forest/10 cursor-pointer hover:border-forest/40 transition-colors">
+                    <input type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-forest shrink-0" />
+                    <span class="text-sm text-ink font-medium">2. I pronounced the words understandably.</span>
+                  </label>
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-forest/10 cursor-pointer hover:border-forest/40 transition-colors">
+                    <input type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-forest shrink-0" />
+                    <span class="text-sm text-ink font-medium">3. I used appropriate tourism vocabulary.</span>
+                  </label>
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-forest/10 cursor-pointer hover:border-forest/40 transition-colors">
+                    <input type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-forest shrink-0" />
+                    <span class="text-sm text-ink font-medium">4. I used polite and professional expressions.</span>
+                  </label>
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-forest/10 cursor-pointer hover:border-forest/40 transition-colors">
+                    <input type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-forest shrink-0" />
+                    <span class="text-sm text-ink font-medium">5. My response was relevant and well-organized.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Wavy Divider into Strategies -->
+    <div class="relative leading-none bg-ocean-soft/75">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-12" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C360,64 1080,0 1440,38 L1440,60 L0,60 Z" fill="#FAF6F0"/>
+      </svg>
+    </div>
+
+    <!-- ==================== D. SPEAKING STRATEGIES ==================== -->
+    <section id="strategies" class="py-16 lg:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mustard-soft text-mustard-dark text-xs font-bold uppercase tracking-widest mb-3">
+            Professional Reference
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest tracking-tight">
+            Five Pillars of <span class="underline-mustard">Speaking Strategies</span>
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-3 leading-relaxed">
+            Keep these practical communication strategies in mind whenever you welcome guests, guide tours, or resolve customer concerns.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <!-- Strategy 1: Clarity -->
+          <article class="hover-lift bg-white rounded-3xl p-6 border-t-4 border-ocean shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-ocean-soft text-ocean flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-2">Clarity</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Speak clearly and organize information logically so guests can follow directions, times, and details effortlessly.</p>
+          </article>
+
+          <!-- Strategy 2: Politeness -->
+          <article class="hover-lift bg-white rounded-3xl p-6 border-t-4 border-forest shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-forest-soft text-forest flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-2">Politeness</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Use appropriate expressions such as “May I assist you?” and “Thank you for your patience” when interacting with guests.</p>
+          </article>
+
+          <!-- Strategy 3: Active Listening -->
+          <article class="hover-lift bg-white rounded-3xl p-6 border-t-4 border-mustard shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-mustard-soft text-mustard-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-2">Active Listening</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Pay full attention to questions and concerns before responding so you address the guest’s actual need.</p>
+          </article>
+
+          <!-- Strategy 4: Appropriate Tone -->
+          <article class="hover-lift bg-white rounded-3xl p-6 border-t-4 border-terracotta shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-2">Appropriate Tone</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Maintain a warm, friendly, and professional tone — especially when calmly handling complaints or unexpected delays.</p>
+          </article>
+
+          <!-- Strategy 5: Confidence -->
+          <article class="hover-lift bg-white rounded-3xl p-6 border-t-4 border-ocean-light shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-ocean-soft text-ocean-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-2">Confidence</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Speak confidently without rushing or interrupting. A calm, steady pace shows professionalism and builds trust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-forest-dark text-cream pt-12 pb-8 border-t border-mustard/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-white">Tourism English Studio</h3>
+          <p class="text-mustard-light text-sm font-medium tracking-wide mt-1">Speak, Connect, and Explore.</p>
+          <p class="text-cream/75 text-sm mt-2 max-w-md">
+            Digital learning material for University English for Tourism — Unit IV (Customer Relations &amp; Complaint Management) &amp; Unit V (Speaking Skills).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#lessons" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-medium transition-colors">Lessons</a>
+          <a href="#practice" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-medium transition-colors">Speaking Practice</a>
+          <a href="#strategies" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-medium transition-colors">Strategies</a>
+          <a href="#home" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-mustard text-ink text-sm font-bold hover:bg-mustard-light transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
+            Back to Top
+          </a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/65">
+        <p>&copy; 2026 Tourism English Studio. Created for university English for Tourism learning.</p>
+        <p>Audio uses browser Web Speech API &amp; local MediaRecorder API (no server uploads).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA: LESSONS, LISTEN & REPEAT, SITUATIONS, ROLE-PLAYS
+    // =========================================================================
+    const lessonsData = [
+      {
+        title: "Lesson 1: Welcoming and Greeting Tourists",
+        subtitle: "Unit IV & V • Front Office & Hospitality",
+        explanation: "A warm greeting creates a positive first impression.",
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80",
+        imageAlt: "Welcoming tropical resort lobby and pool",
+        accent: "forest",
+        expressions: [
+          "Good morning! Welcome to our hotel.",
+          "How was your journey?",
+          "Is this your first time visiting Bali?",
+          "Please let me know if you need any assistance.",
+          "We hope you enjoy your stay."
+        ],
+        dialogue: [
+          { speaker: "Receptionist", text: "Good afternoon! Welcome to Sunrise Hotel. How may I assist you?" },
+          { speaker: "Guest", text: "Good afternoon. I have a reservation under the name of James Wilson." },
+          { speaker: "Receptionist", text: "Certainly, Mr. Wilson. May I see your identification and booking confirmation?" },
+          { speaker: "Guest", text: "Of course. Here they are." },
+          { speaker: "Receptionist", text: "Thank you. Your reservation is for three nights in a deluxe room, correct?" },
+          { speaker: "Guest", text: "Yes, that's correct." },
+          { speaker: "Receptionist", text: "Wonderful. Please allow me a moment to prepare your room key." }
+        ]
+      },
+      {
+        title: "Lesson 2: Providing Tourist Information",
+        subtitle: "Unit V • Guiding & Destination Support",
+        explanation: "Tourism professionals should explain attractions, facilities, and travel information clearly.",
+        image: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1000&q=80",
+        imageAlt: "Scenic Ubud Bali rice terraces and lush greenery",
+        accent: "ocean",
+        expressions: [
+          "This destination is famous for its natural scenery.",
+          "The attraction is located approximately 30 minutes from the city center.",
+          "Visitors can enjoy traditional performances here.",
+          "The entrance fee is included in the package.",
+          "I recommend visiting the area in the morning."
+        ],
+        dialogue: [
+          { speaker: "Tourist", text: "Excuse me, could you recommend a place to visit in Bali?" },
+          { speaker: "Tour Guide", text: "Certainly! If you enjoy cultural experiences, I recommend visiting Ubud." },
+          { speaker: "Tourist", text: "What can I do there?" },
+          { speaker: "Tour Guide", text: "You can explore traditional art galleries, visit local markets, and experience Balinese cultural performances." },
+          { speaker: "Tourist", text: "That sounds interesting. How long should I spend there?" },
+          { speaker: "Tour Guide", text: "I recommend spending at least half a day exploring the area." }
+        ]
+      },
+      {
+        title: "Lesson 3: Making Reservations and Arrangements",
+        subtitle: "Unit IV & V • Travel Agency & Bookings",
+        explanation: "Tourism professionals frequently assist customers with bookings and travel arrangements.",
+        image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80",
+        imageAlt: "Scenic travel road representing tour planning and arrangements",
+        accent: "mustard",
+        expressions: [
+          "I would like to make a reservation.",
+          "Could you please confirm the date?",
+          "How many guests will be joining the tour?",
+          "Would you prefer a morning or afternoon departure?",
+          "Your booking has been successfully confirmed."
+        ],
+        dialogue: [
+          { speaker: "Travel Agent", text: "Good morning! Thank you for contacting Bali Travel Services." },
+          { speaker: "Customer", text: "Good morning. I would like to book a sightseeing tour for tomorrow." },
+          { speaker: "Travel Agent", text: "Certainly. How many people will be joining?" },
+          { speaker: "Customer", text: "There will be four of us." },
+          { speaker: "Travel Agent", text: "Would you prefer a private tour or a group tour?" },
+          { speaker: "Customer", text: "A private tour, please." },
+          { speaker: "Travel Agent", text: "Certainly. May I have your preferred departure time?" },
+          { speaker: "Customer", text: "Around 8 a.m." },
+          { speaker: "Travel Agent", text: "Noted. I will check the availability and confirm your booking shortly." }
+        ]
+      },
+      {
+        title: "Lesson 4: Handling Customer Complaints",
+        subtitle: "Unit IV • Customer Relations & Recovery",
+        explanation: "Handling complaints requires patience, professionalism, and effective communication.",
+        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+        imageAlt: "Calm and neat luxury hotel room interior",
+        accent: "terracotta",
+        expressions: [
+          "I sincerely apologize for the inconvenience.",
+          "Thank you for bringing this matter to our attention.",
+          "Could you please explain what happened?",
+          "Let me check the situation for you.",
+          "We will do our best to resolve this issue.",
+          "Thank you for your understanding."
+        ],
+        dialogue: [
+          { speaker: "Guest", text: "Excuse me. I would like to report a problem with my room." },
+          { speaker: "Receptionist", text: "Of course, sir. What seems to be the problem?" },
+          { speaker: "Guest", text: "The room was not properly cleaned when I arrived." },
+          { speaker: "Receptionist", text: "I sincerely apologize for the inconvenience. Thank you for informing us." },
+          { speaker: "Guest", text: "I expected the room to be ready when I checked in." },
+          { speaker: "Receptionist", text: "I understand your concern. I will contact our housekeeping team immediately and arrange for the room to be cleaned." },
+          { speaker: "Guest", text: "Thank you. I appreciate your help." },
+          { speaker: "Receptionist", text: "You're most welcome. Please let us know if there is anything else we can assist you with." }
+        ]
+      }
+    ];
+
+    const listenRepeatExpressions = [
+      { category: "Greeting", text: "Good morning! Welcome to our hotel. How was your journey?" },
+      { category: "Information", text: "This destination is famous for its natural scenery and traditional performances." },
+      { category: "Recommendation", text: "I recommend visiting Ubud in the morning to avoid the midday crowds." },
+      { category: "Reservation", text: "Could you please confirm the date and how many guests will be joining the tour?" },
+      { category: "Confirmation", text: "Would you prefer a morning or afternoon departure for your private tour?" },
+      { category: "Complaint Handling", text: "I sincerely apologize for the inconvenience. Thank you for bringing this matter to our attention." },
+      { category: "Service Recovery", text: "Let me check the situation for you, and we will do our best to resolve this issue." },
+      { category: "Closing", text: "Please let us know if there is anything else we can assist you with. Enjoy your stay!" }
+    ];
+
+    const speakingSituations = [
+      {
+        category: "Hotel Check-In",
+        prompt: "An international guest arrives at your hotel front desk after a long flight. Welcome them warmly, confirm their reservation details, and offer help with their luggage.",
+        tip: "Try using: 'How was your journey?', 'May I see your passport?', and 'We hope you enjoy your stay.'"
+      },
+      {
+        category: "Tourist Recommendation",
+        prompt: "A couple asks you for a half-day cultural trip recommendation near Ubud. Suggest at least two activities and advise the best time to visit.",
+        tip: "Mention travel time, cultural highlights, and why morning is recommended."
+      },
+      {
+        category: "Tour Reservation",
+        prompt: "A traveler calls to book a sightseeing tour for three guests tomorrow. Confirm whether they prefer a private or group tour and ask for their departure time.",
+        tip: "Be clear and polite when repeating booking details back to the customer."
+      },
+      {
+        category: "Transportation Assistance",
+        prompt: "A hotel guest needs to get to the airport in two hours and asks about transportation options. Explain the travel time and offer to arrange a taxi or hotel shuttle.",
+        tip: "Organize your explanation step by step: options, approximate time, and booking offer."
+      },
+      {
+        category: "Customer Complaint",
+        prompt: "A guest complains that the air conditioning in their hotel room is not working properly. Apologize sincerely, show empathy, and explain what you will do immediately.",
+        tip: "Stay calm and use: 'I sincerely apologize for the inconvenience' and 'I will contact our team immediately.'"
+      },
+      {
+        category: "Restaurant / Facility Inquiry",
+        prompt: "A first-time guest asks where breakfast is served, what time it opens, and whether vegetarian options are available.",
+        tip: "Give clear opening hours, location directions, and finish with 'Please let me know if you need any assistance.'"
+      }
+    ];
+
+    const rolePlayScenarios = [
+      {
+        title: "Late Check-In & Room Request",
+        professional: "You are a hotel receptionist. Greet a tired guest arriving at 10 p.m., confirm their reservation for 2 nights, politely handle their request for a quiet room, and explain breakfast hours. Complete at least 8 exchanges.",
+        customer: "You are an international guest who just arrived after a delayed flight. Check in with your booking name, politely ask if a quiet room away from the street is available, and ask about breakfast and Wi-Fi."
+      },
+      {
+        title: "Planning a Day Trip in Bali",
+        professional: "You are a tour guide at a tourist information center. Welcome the visitor, ask about their interests, recommend a cultural or nature itinerary (e.g., Ubud or Kintamani), explain travel time and entrance fees, and suggest departure time.",
+        customer: "You are a tourist visiting Bali for the first time with one free day. Ask for recommendations, inquire about what activities are included, check how long the trip takes, and thank the guide."
+      },
+      {
+        title: "Booking a Private Sightseeing Tour",
+        professional: "You are a travel agent. Answer a customer's inquiry, ask for the date, number of guests, preference (private vs. group), and departure time. Repeat all details clearly to confirm the arrangement.",
+        customer: "You are a customer booking a sightseeing tour for 4 friends tomorrow morning. Choose a private tour, ask about the departure time and whether lunch or entrance fees are included, and confirm your booking."
+      },
+      {
+        title: "Resolving a Cleanliness Complaint",
+        professional: "You are a front-desk supervisor. Listen patiently to an unhappy guest reporting that their room was not properly cleaned. Apologize sincerely, avoid making excuses, and offer immediate housekeeping service or a room change.",
+        customer: "You are a hotel guest who checked in 15 minutes ago and noticed the bathroom and floor were not properly cleaned. Express your concern politely but firmly, explain your expectation, and accept or respond to the solution."
+      }
+    ];
+
+    // =========================================================================
+    // 2. WEB SPEECH API (TEXT-TO-SPEECH) CONTROLLER
+    // =========================================================================
+    let speechRate = 1.0;
+    let activeSpeakerBtn = null;
+    const hasSpeechSynthesis = 'speechSynthesis' in window;
+
+    if (!hasSpeechSynthesis) {
+      document.getElementById('ttsWarningBanner').classList.remove('hidden');
+    }
+
+    function getNaturalEnglishVoice() {
+      if (!hasSpeechSynthesis) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return null;
+      return (
+        voices.find(v => v.lang === 'en-US' && /natural|google|samantha|aria|jenny/i.test(v.name)) ||
+        voices.find(v => v.lang === 'en-US') ||
+        voices.find(v => v.lang.startsWith('en')) ||
+        voices[0]
+      );
+    }
+
+    if (hasSpeechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = getNaturalEnglishVoice;
+    }
+
+    function speakText(text, btnElement, customRate = null) {
+      if (!hasSpeechSynthesis) {
+        document.getElementById('ttsWarningBanner').classList.remove('hidden');
+        return;
+      }
+
+      // Cancel any ongoing speech cleanly
+      window.speechSynthesis.cancel();
+      if (activeSpeakerBtn) {
+        activeSpeakerBtn.classList.remove('is-speaking');
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = customRate !== null ? customRate : speechRate;
+      const voice = getNaturalEnglishVoice();
+      if (voice) utterance.voice = voice;
+
+      if (btnElement) {
+        activeSpeakerBtn = btnElement;
+        btnElement.classList.add('is-speaking');
+      }
+
+      utterance.onend = () => {
+        if (btnElement) btnElement.classList.remove('is-speaking');
+        if (activeSpeakerBtn === btnElement) activeSpeakerBtn = null;
+      };
+      utterance.onerror = () => {
+        if (btnElement) btnElement.classList.remove('is-speaking');
+        if (activeSpeakerBtn === btnElement) activeSpeakerBtn = null;
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Helper for clean speaker button SVG
+    const speakerIconSvg = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+
+    // =========================================================================
+    // 3. MOBILE NAVIGATION TOGGLE
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // =========================================================================
+    // 4. RENDER LEARNING MATERIALS (LESSONS 1–4)
+    // =========================================================================
+    const lessonContentContainer = document.getElementById('lessonContentContainer');
+    const lessonTabs = document.querySelectorAll('.lesson-tab');
+
+    const accentClasses = {
+      forest: { badge: 'bg-forest-soft text-forest', border: 'border-forest', btn: 'bg-forest text-white hover:bg-forest-dark' },
+      ocean: { badge: 'bg-ocean-soft text-ocean', border: 'border-ocean', btn: 'bg-ocean text-white hover:bg-ocean-dark' },
+      mustard: { badge: 'bg-mustard-soft text-mustard-dark', border: 'border-mustard', btn: 'bg-mustard-dark text-white hover:bg-ink' },
+      terracotta: { badge: 'bg-terracotta-soft text-terracotta', border: 'border-terracotta', btn: 'bg-terracotta text-white hover:bg-terracotta-dark' }
+    };
+
+    function renderLesson(index) {
+      const lesson = lessonsData[index];
+      const theme = accentClasses[lesson.accent];
+
+      const expressionsHtml = lesson.expressions.map((expr) => {
+        const safeText = expr.replace(/"/g, '&quot;');
+        return `
+          <li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream/80 border border-forest/10 hover:border-ocean/40 transition-colors">
+            <span class="text-sm sm:text-base font-medium text-ink leading-snug">${expr}</span>
+            <button type="button" class="speak-trigger inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-ocean/25 text-ocean text-xs font-bold hover:bg-ocean hover:text-white transition-all shrink-0 shadow-sm" data-speak="${safeText}" aria-label="Listen to expression: ${safeText}">
+              ${speakerIconSvg}
+              <span>Listen</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      const dialogueHtml = lesson.dialogue.map((line, idx) => {
+        const isStaff = /receptionist|tour guide|travel agent/i.test(line.speaker);
+        const safeText = line.text.replace(/"/g, '&quot;');
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border ${isStaff ? 'bg-ocean-soft/65 border-ocean/20' : 'bg-terracotta-soft/50 border-terracotta/20'}">
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${isStaff ? 'bg-ocean text-white' : 'bg-terracotta text-white'}">
+                ${line.speaker}
+              </span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">${line.text}</p>
+            </div>
+            <button type="button" class="speak-trigger self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-ink/15 text-ink text-xs font-bold hover:bg-forest hover:text-white transition-all shrink-0 shadow-sm" data-speak="${safeText}" aria-label="Listen to dialogue line ${idx + 1} by ${line.speaker}">
+              ${speakerIconSvg}
+              <span>Listen</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      lessonContentContainer.innerHTML = `
+        <div class="lesson-panel grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Photo & Lesson Intro -->
+          <div class="lg:col-span-5 flex flex-col border-b lg:border-b-0 lg:border-r border-forest/10">
+            <div class="relative h-56 sm:h-64 lg:h-72 overflow-hidden bg-forest-soft">
+              <img src="${lesson.image}" onerror="this.style.display='none'" alt="${lesson.imageAlt}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5 text-white">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold uppercase tracking-wider mb-2">
+                  ${lesson.subtitle}
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">${lesson.title}</h3>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between bg-cream/40">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-terracotta mb-2">Key Explanation</h4>
+                <p class="text-base sm:text-lg text-ink leading-relaxed font-medium">${lesson.explanation}</p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-forest/10">
+                <h4 class="font-serif text-xl font-bold text-forest mb-3 flex items-center gap-2">
+                  <span>Useful Expressions</span>
+                  <span class="text-xs font-sans font-semibold px-2 py-0.5 rounded-full ${theme.badge}">${lesson.expressions.length} phrases</span>
+                </h4>
+                <ul class="space-y-2.5">${expressionsHtml}</ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sample Dialogue -->
+          <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-ocean">Sample Dialogue</span>
+                <h4 class="font-serif text-2xl font-bold text-ink mt-0.5">Listen &amp; Follow Along</h4>
+              </div>
+              <span class="text-xs font-medium text-ink-muted bg-cream px-3 py-1.5 rounded-full border border-forest/10">
+                Click <strong>Listen</strong> on any line
+              </span>
+            </div>
+            <div class="space-y-3">
+              ${dialogueHtml}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind speech buttons inside the newly rendered lesson
+      lessonContentContainer.querySelectorAll('.speak-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          speakText(btn.getAttribute('data-speak'), btn);
+        });
+      });
+    }
+
+    lessonTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-lesson-tab'));
+        lessonTabs.forEach((t, i) => {
+          const isActive = i === idx;
+          t.setAttribute('aria-selected', String(isActive));
+          t.className = isActive
+            ? 'lesson-tab active text-left p-4 rounded-2xl border-2 border-forest bg-forest text-cream shadow-md transition-all'
+            : 'lesson-tab text-left p-4 rounded-2xl border-2 border-forest/15 bg-white text-ink hover:border-ocean hover:bg-ocean-soft/60 transition-all';
+        });
+        renderLesson(idx);
+      });
+    });
+
+    // Initialize Lesson 1
+    renderLesson(0);
+
+    // =========================================================================
+    // 5. ACTIVITY 1: LISTEN AND REPEAT
+    // =========================================================================
+    const listenRepeatGrid = document.getElementById('listenRepeatGrid');
+    const speedSlowBtn = document.getElementById('speedSlowBtn');
+    const speedNormalBtn = document.getElementById('speedNormalBtn');
+
+    function setSpeed(rate) {
+      speechRate = rate;
+      if (rate < 1.0) {
+        speedSlowBtn.className = 'speed-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-ocean text-white shadow-sm transition-all';
+        speedNormalBtn.className = 'speed-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-ocean hover:bg-white/60 transition-all';
+      } else {
+        speedNormalBtn.className = 'speed-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-ocean text-white shadow-sm transition-all';
+        speedSlowBtn.className = 'speed-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-ocean hover:bg-white/60 transition-all';
+      }
+    }
+
+    speedSlowBtn.addEventListener('click', () => setSpeed(0.75));
+    speedNormalBtn.addEventListener('click', () => setSpeed(1.0));
+
+    listenRepeatGrid.innerHTML = listenRepeatExpressions.map(item => {
+      const safeText = item.text.replace(/"/g, '&quot;');
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-ocean-soft/45 border border-ocean/15 hover:border-ocean/40 transition-colors">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-ocean mb-1">${item.category}</span>
+            <p class="text-sm sm:text-base font-medium text-ink leading-snug">${item.text}</p>
+          </div>
+          <button type="button" class="lr-speak-btn self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-ocean/30 text-ocean text-xs font-bold hover:bg-ocean hover:text-white transition-all shrink-0 shadow-sm" data-speak="${safeText}">
+            ${speakerIconSvg}
+            <span>Play</span>
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    listenRepeatGrid.querySelectorAll('.lr-speak-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        speakText(btn.getAttribute('data-speak'), btn);
+      });
+    });
+
+    // =========================================================================
+    // 6. ACTIVITY 2: SITUATION-BASED SPEAKING & TIMER
+    // =========================================================================
+    let currentSituationIdx = -1;
+    const situationCategory = document.getElementById('situationCategory');
+    const situationPrompt = document.getElementById('situationPrompt');
+    const situationTip = document.getElementById('situationTip');
+    const newSituationBtn = document.getElementById('newSituationBtn');
+
+    function loadRandomSituation() {
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * speakingSituations.length);
+      } while (nextIdx === currentSituationIdx && speakingSituations.length > 1);
+      currentSituationIdx = nextIdx;
+      const s = speakingSituations[currentSituationIdx];
+      situationCategory.textContent = s.category;
+      situationPrompt.textContent = s.prompt;
+      situationTip.innerHTML = `<strong class="text-forest">Speaking Tip:</strong> ${s.tip}`;
+      resetSituationTimer();
+    }
+
+    newSituationBtn.addEventListener('click', loadRandomSituation);
+
+    let timerInterval = null;
+    let timeLeft = 60;
+    const timerDisplay = document.getElementById('situationTimerDisplay');
+    const timerStartBtn = document.getElementById('timerStartBtn');
+    const timerResetBtn = document.getElementById('timerResetBtn');
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      timerDisplay.textContent = `${m}:${s}`;
+    }
+
+    function resetSituationTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timeLeft = 60;
+      updateTimerDisplay();
+      timerStartBtn.textContent = 'Start 60s Timer';
+    }
+
+    timerStartBtn.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerStartBtn.textContent = 'Resume Timer';
+        return;
+      }
+      if (timeLeft <= 0) timeLeft = 60;
+      timerStartBtn.textContent = 'Pause Timer';
+      timerInterval = setInterval(() => {
+        timeLeft -= 1;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerStartBtn.textContent = 'Restart Timer';
+        }
+      }, 1000);
+    });
+
+    timerResetBtn.addEventListener('click', resetSituationTimer);
+    loadRandomSituation();
+
+    // =========================================================================
+    // 7. ACTIVITY 3: ROLE-PLAY PRACTICE
+    // =========================================================================
+    let rolePlayIdx = 0;
+    let rolesSwapped = false;
+
+    const roleplayTitle = document.getElementById('roleplayTitle');
+    const roleALabel = document.getElementById('roleALabel');
+    const roleAText = document.getElementById('roleAText');
+    const roleBLabel = document.getElementById('roleBLabel');
+    const roleBText = document.getElementById('roleBText');
+
+    function renderRolePlay() {
+      const scenario = rolePlayScenarios[rolePlayIdx];
+      roleplayTitle.textContent = scenario.title;
+
+      if (!rolesSwapped) {
+        roleALabel.textContent = 'Tourism Professional';
+        roleAText.textContent = scenario.professional;
+        roleBLabel.textContent = 'Tourist / Customer';
+        roleBText.textContent = scenario.customer;
+      } else {
+        roleALabel.textContent = 'Tourist / Customer';
+        roleAText.textContent = scenario.customer;
+        roleBLabel.textContent = 'Tourism Professional';
+        roleBText.textContent = scenario.professional;
+      }
+    }
+
+    document.getElementById('switchRolesBtn').addEventListener('click', () => {
+      rolesSwapped = !rolesSwapped;
+      renderRolePlay();
+    });
+
+    document.getElementById('changeScenarioBtn').addEventListener('click', () => {
+      rolePlayIdx = (rolePlayIdx + 1) % rolePlayScenarios.length;
+      renderRolePlay();
+    });
+
+    renderRolePlay();
+
+    // =========================================================================
+    // 8. ACTIVITY 4: RECORD AND REVIEW (MediaRecorder API)
+    // =========================================================================
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordTimerInterval = null;
+    let recordSeconds = 0;
+
+    const startRecordBtn = document.getElementById('startRecordBtn');
+    const stopRecordBtn = document.getElementById('stopRecordBtn');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const recordingTimer = document.getElementById('recordingTimer');
+    const recorderError = document.getElementById('recorderError');
+    const playbackContainer = document.getElementById('playbackContainer');
+    const audioPlayback = document.getElementById('audioPlayback');
+    const downloadAudioBtn = document.getElementById('downloadAudioBtn');
+
+    function showRecorderError(message) {
+      recorderError.textContent = message;
+      recorderError.classList.remove('hidden');
+    }
+
+    function clearRecorderError() {
+      recorderError.classList.add('hidden');
+      recorderError.textContent = '';
+    }
+
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    startRecordBtn.addEventListener('click', async () => {
+      clearRecorderError();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        showRecorderError('Your browser does not support audio recording. Please try using a modern version of Chrome, Edge, Firefox, or Safari over HTTPS.');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) {
+            recordedChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          const audioURL = URL.createObjectURL(blob);
+          audioPlayback.src = audioURL;
+          downloadAudioBtn.href = audioURL;
+          playbackContainer.classList.remove('hidden');
+
+          // Stop all microphone tracks so the browser releases the mic
+          stream.getTracks().forEach(track => track.stop());
+        };
+
+        mediaRecorder.start();
+
+        // Update UI to recording state
+        startRecordBtn.disabled = true;
+        stopRecordBtn.disabled = false;
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-terracotta rec-dot';
+        statusText.textContent = 'Recording in Progress...';
+        statusText.className = 'text-terracotta font-bold';
+
+        recordSeconds = 0;
+        recordingTimer.textContent = '00:00';
+        recordTimerInterval = setInterval(() => {
+          recordSeconds += 1;
+          recordingTimer.textContent = formatTime(recordSeconds);
+        }, 1000);
+      } catch (err) {
+        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+          showRecorderError('Microphone permission was denied. Please allow microphone access in your browser address bar and try again.');
+        } else {
+          showRecorderError('Could not start recording. Please ensure a microphone is connected and try again.');
+        }
+      }
+    });
+
+    stopRecordBtn.addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      clearInterval(recordTimerInterval);
+      startRecordBtn.disabled = false;
+      stopRecordBtn.disabled = true;
+      statusDot.className = 'w-2.5 h-2.5 rounded-full bg-forest';
+      statusText.textContent = 'Recording Saved Locally';
+      statusText.className = 'text-forest font-bold';
+    });
+  </script>
+</body>
+</html>
